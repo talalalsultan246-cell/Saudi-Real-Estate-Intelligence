@@ -134,3 +134,12 @@ This page is a **portfolio presentation, not a complete downloadable execution p
 ---
 
 <div align="center"><sub>Public-source data → documented analytical model → meaningful KPIs → careful interpretation → reviewable decisions.</sub></div>
+
+
+---
+
+## Related independent public case study
+
+[**Business Forecasting Project | Saudi Land Price Indices — مشروع التنبؤ الإداري**](land-price-forecasting/README.md)
+
+Comparative statistical forecasting for residential, commercial and agricultural land indices. Includes original SPSS screenshots, the illustrated workflow, source data and model comparisons. Different target and evaluation design from the transaction intelligence project.
