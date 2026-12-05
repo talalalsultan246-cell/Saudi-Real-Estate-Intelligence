@@ -92,3 +92,11 @@
 ## دليل التشغيل ومراحل المشروع
 
 [دليل التشغيل والتحقق](docs/run-guide.md) · [توثيق المراحل الثلاث](docs/phase-review.md). يميز الدليل بين الاختبارات الموثقة سابقًا والاختبارات التي لم تُعد بعد.
+
+## Recovered original implementation
+
+- [Random Forest source](python/original/MIS521_Group2_Random_Forest_Forecasting.py)
+- [Original Python dependencies](python/original/requirements.txt)
+- [Power BI DAX measures](powerbi/MEASURES.dax)
+
+Original code recovered from the project archive; execution and exact input recovery remain pending.
