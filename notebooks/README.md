@@ -1,0 +1,7 @@
+# Original transaction analysis notebook
+
+[Analysis notebook](MIS521_Group2_Phase3_Analysis.ipynb) preserves all 32 original source cells (15 code cells, 17 markdown cells); execution outputs and cell execution counts were removed for portfolio publication. The matching cell export [transaction_analysis.py](transaction_analysis.py) is provided for source inspection; it includes notebook-specific display calls and is not guaranteed to run as a standalone CLI.
+
+This original notebook covers independent transaction quality checks, annual and regional indicators, city comparisons, historical SMA3 and Naive forecasting of quarterly median recorded price per square metre, the separate KAPSARC price-index analysis, figures and numerical reproduction checks. It is **not** the separate Random Forest model that predicts regional transaction counts. The source filenames and original relative input/output structure are retained in the code. Running the full notebook requires the original consolidated transaction CSV, index CSV and reference outputs as described by its cells.
+
+Install the listed dependencies, supply the original inputs, and run all cells in Jupyter. The present repository does not contain the original transaction CSV or complete prior output package. The notebook was not re-executed during publication. Original source cells were checked against the recovered notebook; the saved execution outputs are deliberately excluded.

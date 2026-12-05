@@ -15,7 +15,7 @@
 
 ---
 
-> **Project status:** Portfolio case study of an MIS 521 academic project individually developed and implemented by Talal Ibrahim Al-Sultan and formally submitted under Group 2. Figures below are reported results from the supplied consolidated dataset and are **not official Saudi market statistics**. The actual Power BI PBIX, underlying transaction-level dataset and runnable forecast notebook have not been uploaded to this repository. The graphics are portfolio illustrations based on documented aggregates, not screenshots of the live dashboard.
+> **Project status:** Portfolio case study of an MIS 521 academic project individually developed and implemented by Talal Ibrahim Al-Sultan and formally submitted under Group 2. Figures below are reported results from the supplied consolidated dataset and are **not official Saudi market statistics**. The original transaction-analysis notebook is available with its source cells preserved and saved outputs removed. The original Power BI PBIX, transaction-level dataset and original Random Forest notebook have not been uploaded. The graphics are portfolio illustrations based on documented aggregates, not screenshots of the live dashboard.
 
 ## The business problem
 
@@ -114,9 +114,11 @@ See [Governance, ethics and boundaries](docs/governance.md).
 
 ### Availability and reproducibility
 
-This page is a **portfolio presentation, not a complete downloadable execution package**. The original PBIX, consolidated transaction file, working notebooks and university submission reports are deliberately excluded pending a disclosure and file-permission review. The vector graphics on this page reproduce **report-confirmed aggregate figures** only. Reproducing the exact results requires the original source snapshot and transformation files used in the course project.
+This page is a **portfolio presentation, not a complete downloadable execution package**. The original PBIX, consolidated transaction file, original Random Forest notebook and university submission reports remain excluded pending review. The recovered transaction-analysis notebook is available as source-only documentation. The vector graphics on this page reproduce **report-confirmed aggregate figures** only. Reproducing the exact results requires the original source snapshot and transformation files used in the course project.
 
 ## Code and analytical evidence
+
+- [Original transaction analysis Jupyter notebook and source export](notebooks/README.md) (quality checks, KPIs, SMA3 and KAPSARC context; not the Random Forest notebook).
 
 - [Python reference implementation and execution guide](python/README.md) (new reconstruction from documented methodology, not the archived original).
 - [Reported model results and regional/quarterly error tables](results/README.md).
