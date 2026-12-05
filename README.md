@@ -179,3 +179,11 @@ Comparative statistical forecasting for residential, commercial and agricultural
 ## Execution and phase evidence
 
 [Execution and review guide](docs/run-guide.md) · [Phase 1–3 evidence map](docs/phase-review.md). The guides distinguish documented checks from newly executed tests.
+
+## Recovered original implementation
+
+- [Random Forest source](python/original/MIS521_Group2_Random_Forest_Forecasting.py)
+- [Original Python dependencies](python/original/requirements.txt)
+- [Power BI DAX measures](powerbi/MEASURES.dax)
+
+Original code recovered from the project archive; execution and exact input recovery remain pending.
