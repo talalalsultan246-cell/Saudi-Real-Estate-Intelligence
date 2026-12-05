@@ -175,3 +175,7 @@ This page is a **portfolio presentation, not a complete downloadable execution p
 [**Business Forecasting Project | Saudi Land Price Indices — مشروع التنبؤ الإداري**](https://github.com/talalalsultan246-cell/Saudi-Land-Price-Forecasting)
 
 Comparative statistical forecasting for residential, commercial and agricultural land indices. Includes original SPSS screenshots, the illustrated workflow, source data and model comparisons. Different target and evaluation design from the transaction intelligence project.
+
+## Execution and phase evidence
+
+[Execution and review guide](docs/run-guide.md) · [Phase 1–3 evidence map](docs/phase-review.md). The guides distinguish documented checks from newly executed tests.
