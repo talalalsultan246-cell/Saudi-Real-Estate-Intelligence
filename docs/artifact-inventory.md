@@ -6,3 +6,6 @@ This public repository now includes a new reference implementation based on the 
 
 
 A separate original transaction-analysis notebook (`MIS521_Group2_Phase3_Analysis.ipynb`) was recovered and its 32 source cells published without stored execution outputs. It uses SMA3 and Naive forecasts of quarterly median price per square metre and analyses KAPSARC indices. This is not the original 314-line Random Forest script or its executed notebook.
+
+
+Recovery update: [original RF source](../python/original/MIS521_Group2_Random_Forest_Forecasting.py), [dependencies](../python/original/requirements.txt), and [DAX measures](../powerbi/MEASURES.dax) are now available. Native execution has not been repeated.
