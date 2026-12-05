@@ -7,7 +7,7 @@
 
 **Business Intelligence · Power Query · DAX · Python · Forecasting · Data Governance**
 
-**Individually implemented by Talal Ibrahim Al-Sultan | MIS 521 · KSU · 2026**
+**Portfolio author: Talal Ibrahim Al-Sultan | 2026**
 
 [Executive findings](#executive-findings) · [Data & model](#data-and-analytical-model) · [Forecasting](#forecasting-extension) · [Project documentation](#project-documentation) · [العربية](README_AR.md)
 
@@ -115,6 +115,12 @@ See [Governance, ethics and boundaries](docs/governance.md).
 ### Availability and reproducibility
 
 This page is a **portfolio presentation, not a complete downloadable execution package**. The original PBIX, consolidated transaction file, working notebooks and university submission reports are deliberately excluded pending a disclosure and file-permission review. The vector graphics on this page reproduce **report-confirmed aggregate figures** only. Reproducing the exact results requires the original source snapshot and transformation files used in the course project.
+
+## Code and analytical evidence
+
+- [Python reference implementation and execution guide](python/README.md) (new reconstruction from documented methodology, not the archived original).
+- [Reported model results and regional/quarterly error tables](results/README.md).
+- [Original artifact and publication inventory](docs/artifact-inventory.md).
 
 ## Credits
 

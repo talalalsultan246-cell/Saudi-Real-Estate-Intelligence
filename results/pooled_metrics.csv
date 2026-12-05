@@ -1,0 +1,5 @@
+Window,Model,MAE,RMSE,WAPE_Percent,R2
+Validation,Random Forest,947.70,1785.37,19.77,0.931
+Validation,Seasonal Naive,1309.81,2646.02,27.32,0.849
+Retrospective Holdout,Random Forest,898.70,1989.99,24.95,0.790
+Retrospective Holdout,Seasonal Naive,1636.71,4195.77,45.44,0.065
