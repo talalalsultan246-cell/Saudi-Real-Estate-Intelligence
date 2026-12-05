@@ -1,0 +1,187 @@
+Total Transactions =
+DISTINCTCOUNT ( FactSales[Reference] )
+
+Total Transaction Value =
+SUM ( FactSales[PriceSAR] )
+
+Median Price per m2 =
+MEDIAN ( FactSales[PricePerSqm] )
+
+Average Transaction Value =
+DIVIDE ( [Total Transaction Value], [Total Transactions] )
+
+Comparable Periods Valid =
+VAR SelectedDates = VALUES ( DimDate[Date] )
+VAR CurrentStart = MINX ( SelectedDates, DimDate[Date] )
+VAR CurrentEnd = MAXX ( SelectedDates, DimDate[Date] )
+VAR PriorStart = EDATE ( CurrentStart, -12 )
+RETURN COUNTROWS(SelectedDates) > 0
+    && COUNTROWS(SelectedDates) = DATEDIFF(CurrentStart,CurrentEnd,DAY)+1
+    && CurrentStart >= DATE(2020,1,1) && CurrentEnd <= DATE(2026,3,31)
+    && PriorStart >= DATE(2020,1,1)
+
+Transactions PY =
+VAR CurrentEnd = MAX ( DimDate[Date] )
+VAR PriorDates = CALENDAR ( EDATE ( MIN ( DimDate[Date] ), -12 ),
+    IF ( CurrentEnd = EOMONTH ( CurrentEnd, 0 ),
+        EOMONTH ( EDATE ( CurrentEnd, -12 ), 0 ), EDATE ( CurrentEnd, -12 ) ) )
+RETURN IF ( [Comparable Periods Valid],
+    CALCULATE ( [Total Transactions], REMOVEFILTERS ( DimDate ), TREATAS ( PriorDates, DimDate[Date] ) ) )
+
+Transaction Value PY =
+VAR CurrentEnd = MAX ( DimDate[Date] )
+VAR PriorDates = CALENDAR ( EDATE ( MIN ( DimDate[Date] ), -12 ),
+    IF ( CurrentEnd = EOMONTH ( CurrentEnd, 0 ),
+        EOMONTH ( EDATE ( CurrentEnd, -12 ), 0 ), EDATE ( CurrentEnd, -12 ) ) )
+RETURN IF ( [Comparable Periods Valid],
+    CALCULATE ( [Total Transaction Value], REMOVEFILTERS ( DimDate ), TREATAS ( PriorDates, DimDate[Date] ) ) )
+
+Median Price per m2 PY =
+VAR CurrentEnd = MAX ( DimDate[Date] )
+VAR PriorDates = CALENDAR ( EDATE ( MIN ( DimDate[Date] ), -12 ),
+    IF ( CurrentEnd = EOMONTH ( CurrentEnd, 0 ),
+        EOMONTH ( EDATE ( CurrentEnd, -12 ), 0 ), EDATE ( CurrentEnd, -12 ) ) )
+RETURN IF ( [Comparable Periods Valid],
+    CALCULATE ( [Median Price per m2], REMOVEFILTERS ( DimDate ), TREATAS ( PriorDates, DimDate[Date] ) ) )
+
+Average Transaction Value PY =
+DIVIDE ( [Transaction Value PY], [Transactions PY] )
+
+YoY Transaction Growth Rate =
+VAR PY = [Transactions PY]
+RETURN IF ( ISBLANK ( PY ) || PY = 0, BLANK (), DIVIDE ( [Total Transactions] - PY, PY ) )
+
+Transactions vs PY =
+IF ( ISBLANK ( [Transactions PY] ), BLANK (),
+    DIVIDE ( [Total Transactions], [Transactions PY] ) - 1 )
+
+Value vs PY =
+IF ( ISBLANK ( [Transaction Value PY] ), BLANK (),
+    DIVIDE ( [Total Transaction Value], [Transaction Value PY] ) - 1 )
+
+Median vs PY =
+IF ( ISBLANK ( [Median Price per m2 PY] ), BLANK (),
+    DIVIDE ( [Median Price per m2], [Median Price per m2 PY] ) - 1 )
+
+Average Value vs PY =
+IF ( ISBLANK ( [Average Transaction Value PY] ), BLANK (),
+    DIVIDE ( [Average Transaction Value], [Average Transaction Value PY] ) - 1 )
+
+Comparison Notice =
+IF([Comparable Periods Valid],"Comparable prior-year period available","YoY unavailable: choose a continuous period with prior-year coverage")
+
+Transaction Status Color =
+VAR Growth = [YoY Transaction Growth Rate]
+RETURN IF ( ISBLANK ( Growth ), "#64748B", IF ( Growth >= 0, "#006B5A", "#B42318" ) )
+
+Period Coverage Notice =
+"Supplied coverage: 2020 Q1 to 2026 Q1; Q2 2025 included; 2026 is partial"
+
+Value SAR bn =
+DIVIDE([Total Transaction Value],1000000000)
+
+Transactions K =
+DIVIDE([Total Transactions],1000)
+
+Average Price per m2 =
+AVERAGE(FactSales[PricePerSqm])
+
+Average Area m2 =
+AVERAGE(FactSales[AreaSqm])
+
+Valid Area Transactions =
+CALCULATE([Total Transactions],NOT ISBLANK(FactSales[AreaSqm]))
+
+Valid Area Share =
+DIVIDE([Valid Area Transactions],[Total Transactions])
+
+Raw source rows =
+SUM(Sales_Quality[RawRows])
+
+Quarantined source rows =
+0
+
+Blank source rows =
+SUM(Sales_Quality[BlankRows])
+
+Review Transactions =
+CALCULATE([Total Transactions],KEEPFILTERS(FactSales[ReviewGroup]<>"Standard"))
+
+Repeated large value rows =
+CALCULATE([Total Transactions],KEEPFILTERS(FactSales[ReviewGroup]="Source flagged outlier"))
+
+Invalid area rows =
+[Total Transactions]-[Valid Area Transactions]
+
+Review Value SAR =
+CALCULATE([Total Transaction Value],KEEPFILTERS(FactSales[ReviewGroup]<>"Standard"))
+
+Review Median Rate =
+CALCULATE([Median Price per m2],KEEPFILTERS(FactSales[ReviewGroup]<>"Standard"))
+
+Leading Region =
+VAR Leaders=TOPN(1,ALLSELECTED(DimLocation[RegionEN]),[Total Transaction Value],DESC,DimLocation[RegionEN],ASC)
+RETURN IF(ISBLANK([Total Transaction Value]),BLANK(),CONCATENATEX(Leaders,DimLocation[RegionEN],", "))
+
+Top 10 Region Value =
+VAR Leaders=TOPN(10,ALLSELECTED(DimLocation[RegionEN]),[Total Transaction Value],DESC,DimLocation[RegionEN],ASC)
+RETURN IF(CONTAINS(Leaders,DimLocation[RegionEN],SELECTEDVALUE(DimLocation[RegionEN])),[Value SAR bn])
+
+Top 10 City Transactions =
+VAR Leaders=TOPN(10,ALLSELECTED(DimLocation[City]),[Total Transactions],DESC,DimLocation[City],ASC)
+RETURN IF(CONTAINS(Leaders,DimLocation[City],SELECTEDVALUE(DimLocation[City])),[Total Transactions])
+
+Transactions 3M Average =
+VAR EndDate=EOMONTH(MAX(DimDate[Date]),0)
+VAR StartDate=EOMONTH(EndDate,-3)+1
+VAR Months=CALCULATETABLE(VALUES(DimDate[YearMonth]),REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],StartDate,EndDate))
+RETURN IF(StartDate>=DATE(2020,1,1)&&EndDate<=DATE(2026,3,31),
+AVERAGEX(Months,VAR K=DimDate[YearMonth] RETURN CALCULATE([Total Transactions],REMOVEFILTERS(DimDate),DimDate[YearMonth]=K)))
+
+Source Flagged Transactions =
+CALCULATE([Total Transactions],KEEPFILTERS(FactSales[ReviewGroup]="Source flagged outlier"))
+
+Median Excluding Source Flags =
+CALCULATE([Median Price per m2],KEEPFILTERS(FactSales[ReviewGroup]="Standard"))
+
+Q2 2025 Transactions =
+CALCULATE([Total Transactions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],DATE(2025,4,1),DATE(2025,6,30)))
+
+Value Status Color =
+VAR Change = [Value vs PY]
+RETURN IF ( ISBLANK ( Change ), "#64748B", IF ( Change >= 0, "#006B5A", "#B42318" ) )
+
+Value Comparison Title =
+VAR Prior = DIVIDE ( [Transaction Value PY], 1000000000 )
+VAR Change = [Value vs PY]
+RETURN "Value (SAR bn)" & UNICHAR ( 10 ) & IF ( ISBLANK ( Prior ), "PY: unavailable", "PY " & FORMAT ( Prior, "0.00" ) & " | " & FORMAT ( Change, "+0.0%;-0.0%;0.0%" ) )
+
+Count Comparison Title =
+VAR Prior = [Transactions PY]
+VAR Change = [Transactions vs PY]
+RETURN "Transactions" & UNICHAR ( 10 ) & IF ( ISBLANK ( Prior ), "PY: unavailable", "PY " & FORMAT ( Prior, "#,0" ) & " | " & FORMAT ( Change, "+0.0%;-0.0%;0.0%" ) )
+
+Average Comparison Title =
+VAR Prior = [Average Transaction Value PY]
+VAR Change = [Average Value vs PY]
+RETURN "Average value (SAR)" & UNICHAR ( 10 ) & IF ( ISBLANK ( Prior ), "PY: unavailable", "PY " & FORMAT ( Prior, "#,0" ) & " | " & FORMAT ( Change, "+0.0%;-0.0%;0.0%" ) )
+
+Median Comparison Title =
+VAR Prior = [Median Price per m2 PY]
+VAR Change = [Median vs PY]
+RETURN "Median SAR per m²" & UNICHAR ( 10 ) & IF ( ISBLANK ( Prior ), "PY: unavailable", "PY " & FORMAT ( Prior, "#,0" ) & " | " & FORMAT ( Change, "+0.0%;-0.0%;0.0%" ) )
+
+Latest Month Transaction MoM =
+VAR EndDate = EOMONTH ( MAX ( DimDate[Date] ), 0 )
+VAR StartDate = EOMONTH ( EndDate, -1 ) + 1
+VAR PreviousStart = EOMONTH ( EndDate, -2 ) + 1
+VAR PreviousEnd = EOMONTH ( EndDate, -1 )
+VAR CurrentCount = CALCULATE ( [Total Transactions], REMOVEFILTERS ( DimDate ), DATESBETWEEN ( DimDate[Date], StartDate, EndDate ) )
+VAR PreviousCount = CALCULATE ( [Total Transactions], REMOVEFILTERS ( DimDate ), DATESBETWEEN ( DimDate[Date], PreviousStart, PreviousEnd ) )
+RETURN IF ( PreviousStart >= DATE ( 2020, 1, 1 ) && EndDate <= DATE ( 2026, 3, 31 ) && PreviousCount > 0, DIVIDE ( CurrentCount - PreviousCount, PreviousCount ) )
+
+Time Comparison Title =
+VAR MonthLabel = FORMAT ( MAX ( DimDate[Date] ), "MMM yyyy", "en-US" )
+VAR MonthlyChange = [Latest Month Transaction MoM]
+VAR Rolling = [Transactions 3M Average]
+RETURN "Quarterly value and count" & UNICHAR ( 10 ) & MonthLabel & " | MoM " & IF ( ISBLANK ( MonthlyChange ), "N/A", FORMAT ( MonthlyChange, "+0.0%;-0.0%;0.0%" ) ) & " | 3M rolling avg " & IF ( ISBLANK ( Rolling ), "N/A", FORMAT ( Rolling, "#,0" ) ) & " transactions/month"
