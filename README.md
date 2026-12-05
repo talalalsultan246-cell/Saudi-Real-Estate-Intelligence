@@ -47,6 +47,38 @@ Talal developed and implemented the reporting and analysis workflow across three
 
 The file is a project snapshot derived from public-source material. Some transactions may represent multiple properties, so **transactions are not a count of individual properties**.
 
+## Dashboard and original analytical visuals
+
+![Executive dashboard preview reconstructed from documented results](assets/dashboard-preview.svg)
+
+**Dashboard preview:** a portfolio visualization reconstructed from reported aggregates, not a screenshot of the original PBIX. The actual Power BI file and its page screenshots have not been recovered for direct publication. The charts below are original stored PNG outputs from the recovered Jupyter notebook, not generated illustrations.
+
+### National KPIs and regional segments
+
+![Original national KPIs](assets/original-charts/01-kpis.png)
+
+![Original regional and segment comparison](assets/original-charts/02-regional-segments.png)
+
+### Residential cities and historical median price backtest
+
+![Original residential city comparison](assets/original-charts/04-residential-cities.png)
+
+![Original median price forecast backtest](assets/original-charts/03-price-backtest.png)
+
+The notebook backtest concerns median recorded price per square metre (SMA3 and Naive). It is distinct from the regional transaction-count Random Forest experiment.
+
+### Price index context
+
+![Original general price index chart](assets/original-charts/05-general-index.png)
+
+![Original land-use sector indices](assets/original-charts/06-sector-indices.png)
+
+![Original residential property indices](assets/original-charts/07-property-type-indices.png)
+
+![Original verification output](assets/original-charts/08-validation-evidence.png)
+
+All eight PNGs preserve their original notebook output bytes. [Notebook and source code](notebooks/README.md) · [Random Forest results](results/README.md).
+
 ## Executive findings
 
 <img src="assets/findings.svg" alt="2024–2025 project snapshot comparisons and regional divergence" width="100%">
